@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pão da Fazenda | Panificação Artesanal em Indaiatuba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #FAF7F2;
+            --card-bg: #FFFFFF;
+            --primary-color: #2C1810;
+            --accent-gold: #C88A32;
+            --text-dark: #1F1916;
+            --text-muted: #6E6763;
+            --whatsapp-green: #25D366;
+            --whatsapp-hover: #1EB854;
+            --rating-star: #FFB800;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 12px;
+        }
+
+        .main-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 32px 24px;
+            box-shadow: 0 12px 32px rgba(44, 24, 16, 0.06);
+            border: 1px solid rgba(44, 24, 16, 0.06);
+        }
+
+        .header-badge {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .tag-location {
+            background: #F4ECE1;
+            color: var(--accent-gold);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .rating-box {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: #FFF9EB;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .star {
+            color: var(--rating-star);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        p.about-text {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            line-height: 1.55;
+            margin-bottom: 24px;
+        }
+
+        /* Botões de Ação */
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-maps {
+            background-color: #F5F3F0;
+            color: var(--primary-color);
+        }
+
+        .btn-maps:hover {
+            background-color: #EBE7E1;
+        }
+
+        /* Seção de Destaques / Galeria */
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .product-card {
+            background: #FAF7F2;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            text-align: center;
+            padding-bottom: 10px;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            margin-bottom: 8px;
+        }
+
+        .product-card h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-color);
+            padding: 0 6px;
+        }
+
+        .product-card p {
+            font-size: 11px;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* Informações da Loja */
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #FAF7F2;
+            padding: 12px 14px;
+            border-radius: 14px;
+        }
+
+        .info-box label {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .info-box p {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .address-box {
+            background: #FAF7F2;
+            padding: 14px;
+            border-radius: 14px;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .address-box label {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .address-box p {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--primary-color);
+            line-height: 1.4;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <!-- Top Badge -->
+        <div class="header-badge">
+            <span class="tag-location">Jardim Belo Horizonte</span>
+            <div class="rating-box">
+                <span class="star">★</span>
+                <span>4.6</span>
+                <span style="color: #8C827A; font-weight: 500;">(338)</span>
+            </div>
+        </div>
+
+        <!-- Título Principal -->
+        <h1>Pão da Fazenda</h1>
+        <p class="about-text">
+            Panificação artesanal com releitura de receituários antigos e matéria-prima selecionada. Desde novembro de 2020 trazendo receitas exclusivas para você e sua família.
+        </p>
+
+        <!-- Ações Principais -->
+        <div class="actions">
+            <a href="https://wa.me/5519988488308?text=Ol%C3%A1!%20Gostaria%20de%20ver%20o%20card%C3%A1pio%20do%20dia%20e%20fazer%20um%20pedido." class="btn btn-whatsapp" target="_blank">
+                💬 Pedir no WhatsApp
+            </a>
+            <a href="https://maps.google.com/?q=Rua+Alzira+Barnab%C3%A9,+407+-+Jardim+Belo+Horizonte,+Indaiatuba+-+SP" class="btn btn-maps" target="_blank">
+                📍 Abrir Rota no Google Maps
+            </a>
+        </div>
+
+        <!-- Destaques do Menu (Fotos Reais da Padaria) -->
+        <div class="section-title">
+            <span>Destaques do Dia</span>
+            <span style="font-size: 12px; color: var(--accent-gold); font-weight: 600;">Populares</span>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=400&q=80" alt="Pães Artesanais">
+                <h4>Pães Artesanais</h4>
+                <p>Receita Tradicional</p>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=400&q=80" alt="Focaccia de Peito de Peru">
+                <h4>Focaccias</h4>
+                <p>Especialidade</p>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80" alt="Bolos & Encomendas">
+                <h4>Bolos da Casa</h4>
+                <p>Para Encomendas</p>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80" alt="Mini Pão de Queijo">
+                <h4>Mini Pão de Queijo</h4>
+                <p>Sempre Quentinho</p>
+            </div>
+        </div>
+
+        <!-- Informações Operacionais -->
+        <div class="info-cards">
+            <div class="info-box">
+                <label>Horário</label>
+                <p>Fecha às 21:00h</p>
+            </div>
+            <div class="info-box">
+                <label>Serviços</label>
+                <p>Local • Takeaway • Entrega</p>
+            </div>
+        </div>
+
+        <div class="address-box">
+            <label>Endereço</label>
+            <p>R. Alzira Barnabé, 407 - Jardim Belo Horizonte, Indaiatuba - SP</p>
+        </div>
+
+        <footer>
+            © Pão da Fazenda • Desde Nov/2020
+        </footer>
+    </div>
+
+</body>
+</html>
